@@ -2,7 +2,7 @@ Operations -> Modify with expression
 
 Allows to apply arithmetic, logical or any other script operation to selected values.
 
-![](images\ModifyWithExpression.png)
+![](images/ModifyWithExpression.png)
 
 Can operate on bytes, words and dwords.
 
