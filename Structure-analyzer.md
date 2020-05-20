@@ -55,7 +55,7 @@ byte x[cnt];
 int blocks_count;
 {
   int data_type;
-  int data_size;
+  int data_size;  // Size of corresponding data_block in bytes
 } headers[blocks_count];
 {
   uint16 data[headers[data_blocks.index].data_size / 2];  // Each data_block's data size is defined in corresponding header
