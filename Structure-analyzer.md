@@ -8,7 +8,7 @@ You can apply structure description to entire file or only selected block. Hexto
 
 Structure description is similar to type definition in C/C++, with some additions and limitations.
 
-Description consists of statements and directives.
+Description consists of statements.
 
 ## Statements
 
@@ -16,8 +16,9 @@ Each statement is either:
 * type name and a list of field names (Example: `int a, b;`)  
     (type may be one of basic types or a structure)
 * conditional construction like "if"/"switch"
+* directive
 
-Statements must be separated with semicolon.
+Statements must be separated with semicolon, except for directives. Directive is always ended at line break.
 
 ### Basic fields
 _data_type_ _names_list_;
@@ -85,7 +86,7 @@ if (_condition_) _statement1_
 else _statement2_;
 
 _condition_ is a [[script|Scripting]] expression yielding a boolean value.  
-_statement1_ is any valid statement, including structures and another conditional constructions.
+_statement_ is any valid statement, including structures and another conditional constructions.
 
 Examples:
 
