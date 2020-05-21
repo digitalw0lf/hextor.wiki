@@ -6,35 +6,48 @@ It allows to parse data in file using C-like structure description.
 
 You can apply structure description to entire file or only selected block. Hextor will parse specified data and show structure tree. You can then click tree node to show it's position in file or double-click it to change field value.
 
-Structure description is similar to type definition in C/C++, with some additions and limitations. It can contain following elements.
+Structure description is similar to type definition in C/C++, with some additions and limitations.
+
+Description consists of statements and directives.
+
+## Statements
+
+Each statement is either:
+* type name and a list of field names (Example: `int a, b;`)  
+    (type may be one of basic types or a structure)
+* conditional construction like "if"/"switch"
+
+Statements must be separated with semicolon.
 
 ### Basic fields
 _data_type_ _names_list_;
 
 Examples:  
 ```c++
-char a;  
+char a;
 int x, y;
 ```
 
 ### Structures
 {  
-  _fields_list_  
+  _statements_  
 } _names_list_;  
 
 Examples:  
 ```c++
-{  
-  char R, G, B;  
-} color1, color2;  
+{
+  char R, G, B;
+  char alpha;
+} color1, color2;
 ```
+Hextor allows nameless structures. Usually they are used with conditional constructions like "if"/"switch" (see below).
 
 ### Arrays
 _data_type_ _name_[_count_];
 
-Where:  
+Where:    
 _data_type_ can be either one of basic types or a structure  
-_count_ is a Script expression that will be evaluated when Hextor begins to interpret this field in file.
+_count_ is a [[script|Scripting]] expression that will be evaluated when Hextor begins to interpret this field in file.
 
 In _count_ expression, you can use already parsed fields. Two additional virtual fields are defined for arrays: _length_ is equal to length of array, and _index_ is equal to 0-based index of currently parsed item of this array (see examples below).
 
@@ -71,7 +84,38 @@ if (_condition_) _statement_;
 if (_condition_) _statement1_  
 else _statement2_;
 
-TODO
+_condition_ is a [[script|Scripting]] expression yielding a boolean value.  
+_statement1_ is any valid statement, including structures and another conditional constructions.
+
+Examples:
+
+```c++
+byte version;
+int x, y;
+if (version >= 2)
+  word flags;
+```
+```c++
+{
+  byte record_type;
+  byte record_size;
+  if (record_type == 2) {  // record with known structure
+    int x, y;
+    char unknown[record_size - 8];  // just in case if structure has more fields, we rely on specified size
+  }
+  else {  // all other records
+    char data[record_size];
+  }
+}
+```
+Technically, block of statements enclosed in {} is a structure. In case of conditional statements, nameless structures are often used just to combine several statements. Nameless structure must be followed by ";", "else" or "}", otherwise next lexem will be interpreted as structure name.
+```c++
+if (a>1) {
+  int b;
+}
+int c;  // Error here - "int" is treated as structure name. Semicolon after "}" is needed.
+```
+Such nameless structures are flattened in tree view.
 
 ### "switch" construction
 
