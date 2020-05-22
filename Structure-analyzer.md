@@ -8,10 +8,7 @@ You can apply structure description to entire file or only selected block. Hexto
 
 Structure description is similar to type definition in C/C++, with some additions and limitations.
 
-Description consists of statements.
-
-## Statements
-
+Description consists of statements.  
 Each statement is either:
 * type name and a list of field names (Example: `int a, b;`)  
     (type may be one of basic types or a structure)
@@ -168,7 +165,7 @@ int b, c;  // these fields are big endian
 **#valid _constant_**  
 **#valid _min_.._max_**  
 
-Defines acceptable value or range of values for a field(s) in previous statement. Fields which values does not falls in valid range are highlighted in resulting structure tree.
+Defines acceptable value or a range of values for a field(s) in previous statement. Fields whose values do not fall into the valid range are highlighted in the resulting structure tree.
 
 Examples:
 ```c++
