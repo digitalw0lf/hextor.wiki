@@ -11,7 +11,7 @@ Structure description is similar to type definition in C/C++, with some addition
 Description consists of statements.  
 Each statement is either:
 * type name and a list of field names (Example: `int a, b;`)  
-    (type may be one of basic types or a structure)
+    (type may be one of [[basic types|Data-types]] or a structure)
 * conditional construction like "if"/"switch"
 * directive
 
@@ -44,7 +44,7 @@ Hextor allows nameless structures. Usually they are used with conditional constr
 _data_type_ _name_[_count_];
 
 Where:    
-_data_type_ can be either one of basic types or a structure  
+_data_type_ can be either one of [[basic types|Data-types]] or a structure  
 _count_ is a [[script|Scripting]] expression that will be evaluated when Hextor begins to interpret this field in file.
 
 In _count_ expression, you can use already parsed fields. Two additional virtual fields are defined for arrays: _length_ is equal to length of array, and _index_ is equal to 0-based index of currently parsed item of this array (see examples below).
