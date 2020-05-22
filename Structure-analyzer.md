@@ -121,12 +121,59 @@ Such nameless structures are flattened in tree view.
 ### "switch" construction
 
 switch (_expression_) {  
-  case _expression1_: _statement1_;  
-  case _expression2_: _statement2_;  
+  case _constant1_: _statement1_;  
+  case _constant2_: _statement2_;  
   default: _statement3_;  
 }
 
-TODO
+_expression_ is a [[script|Scripting]] expression yielding a number or a character value.  
+_constant_ is a number or a character enclosed in single quotes. Types of _expression_ and _constant_ must match.  
+
+There is no fallthrough or "break" statements. "default" case is optional.
+
+Examples:
+
+```c++
+{
+  uint16_t msg_size;
+  ansi msg_type;
+} header;
+switch (header.msg_type) {
+  case 'F': ansi data[header.msg_size];
+  case 'A': {
+    uint8_t multi_id;
+    uint16_t msg_id;
+    ansi message_name[header.msg_size-3];
+  };
+  default: uint8 unknown[header.msg_size];
+}
+```
 
 ### Directives
-TODO
+
+Directives start with "#" and end at line break. They affect either previous or next statements (depends on directive).
+
+Currently, following directives are supported:
+
+**#bigendian**  
+**#littleendian**  
+Defines endianness of all following fields. Default is little endian.  
+Example:  
+```c++
+int a;  // this field is little endian
+#bigendian
+int b, c;  // these fields are big endian
+```
+
+**#valid _constant_**  
+**#valid _min_.._max_**  
+
+Defines acceptable value or range of values for a field(s) in previous statement. Fields which values does not falls in valid range are highlighted in resulting structure tree.
+
+Examples:
+```c++
+uint16 magic; #valid 0x4D42  // "BM"
+byte version; #valid 1..3
+int width, height; #valid 0..1023  // Applies to both fields
+```
+Currently, `#valid` for a character array like "BM" is not supported. Only for numbers and for single characters.
