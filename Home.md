@@ -1,5 +1,7 @@
 This document describes some non-obvious features of Hextor.
 
+[[Data types]]
+
 [[Scripting]]
 
 [[Copy as array]]
