@@ -1,0 +1,21 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=Hextor.chm
+Contents file=Table of Contents.hhc
+Default topic=home.html
+Display compile progress=No
+Index file=Index.hhk
+Language=0x409 Английский (США)
+
+
+[FILES]
+home.html
+Data-types.html
+Scripting.html
+Copy-as-array.html
+Modify-data-with-expression.html
+Search-and-replace.html
+Structure-analyzer.html
+
+[INFOTYPES]
+
