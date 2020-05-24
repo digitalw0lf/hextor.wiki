@@ -73,6 +73,7 @@ int blocks_count;
 } data_blocks[blocks_count];
 ```
 Possible data for this structure:
+
 ![](images/DataStruct_Array.png)
 
 ### "if" construction
