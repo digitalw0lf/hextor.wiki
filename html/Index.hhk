@@ -5,5 +5,10 @@
 <!-- Sitemap 1.0 -->
 </HEAD><BODY>
 <UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Structure-analyzer">
+		<param name="Name" value="Structure-analyzer">
+		<param name="Local" value="Structure-analyzer.html">
+		</OBJECT>
 </UL>
 </BODY></HTML>
