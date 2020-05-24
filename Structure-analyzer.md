@@ -6,6 +6,18 @@ It allows to parse data in file using C-like structure description.
 
 You can apply structure description to entire file or only selected block. Hextor will parse specified data and show structure tree. You can then click tree node to show it's position in file or double-click it to change field value.
 
+Structure that is shown at "Struct" tool tab is also available to scripts under the name "ds".
+
+For example, if you have parsed some BMP file into structure, you can access and modify it's fields like this:
+
+```javascript
+ds.bmiHeader.biXPelsPerMeter = ds.bmiHeader.biXPelsPerMeter * 2;
+```
+
+Currently, it's not possible to change array size or add/remove fields using `ds` in scripts.
+
+## Structure description syntax
+
 Structure description is similar to type definition in C/C++, with some additions and limitations.
 
 Description consists of statements.  
