@@ -165,6 +165,53 @@ Directives start with "#" and end at line break. They affect either previous or 
 
 Currently, following directives are supported:
 
+**#addr _expression_**  
+Jump to specified (absolute) address in file. Next field will start from this address.  
+Example:  
+```c++
+// This is from PE file structure description.
+// Address of each section in file is stored in "PointerToRawData" field of 
+// corresponding section header.
+{
+  #addr image_section_header[sections.index].PointerToRawData
+  byte data[image_section_header[sections.index].SizeOfRawData];
+} sections[image_file_header.NumberOfSections];
+```
+
+**#align _value_**  
+Aligns all basic fields in a structure to not cross specified boundary, similar to "#pragma pack(value)".  
+_value_ should be a numeric constant.  
+Example:  
+```c++
+{
+  {
+    #align 4
+    char a, b;
+    // There will be 2 unused bytes before x
+    int32 x;
+  } subrecord;
+  char n;
+  int32 m;  // These are not aligned
+} rec[10];
+```
+#align directive can be located anywhere inside structure description, not only at start. Anyway it affects entire structure in which it is defined and all it's sub-structures (but not it's parent structure).  
+Fields are aligned relative to their parent structure starting address. To align structure itself, use #align_pos directive.
+
+**#align_pos _expression_**  
+Align next field by specified count of bytes relative from current struct start.  
+If used at the end of struct, forces it's size to align upwards to specified boundary.  
+Supports script expressions.  
+Example:  
+```c++
+// This is from BMP file structure description.
+// Each row is padded to align by 4 bytes
+{
+  data[Math.floor((bmiHeader.biWidth*bmiHeader.biBitCount-1)/8)+1];
+  // Align rows to 4 bytes
+  #align_pos 4
+} rows[Math.abs(bmiHeader.biHeight)];
+```
+
 **#bigendian**  
 **#littleendian**  
 Defines endianness of all following fields. Default is little endian.  
