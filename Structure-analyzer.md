@@ -198,15 +198,15 @@ Example:
 Fields are aligned relative to their parent structure starting address. To align structure itself, use #align_pos directive.
 
 **#align_pos _expression_**  
-Align next field by specified count of bytes relative from current struct start.  
-If used at the end of struct, forces it's size to align upwards to specified boundary.  
+Align next field by specified count of bytes relative from current structure start.  
+If used at the end of structure, forces it's size to align upwards to specified boundary.  
 Supports script expressions.  
 Example:  
 ```c++
 // This is from BMP file structure description.
 // Each row is padded to align by 4 bytes
 {
-  data[Math.floor((bmiHeader.biWidth*bmiHeader.biBitCount-1)/8)+1];
+  uint8 data[Math.floor((bmiHeader.biWidth*bmiHeader.biBitCount-1)/8)+1];
   // Align rows to 4 bytes
   #align_pos 4
 } rows[Math.abs(bmiHeader.biHeight)];
