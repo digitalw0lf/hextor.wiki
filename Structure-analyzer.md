@@ -131,13 +131,13 @@ Such nameless structures are flattened in tree view.
 ### "switch" construction
 
 switch (_expression_) {  
-  case _constant1_: _statement1_;  
-  case _constant2_: _statement2_;  
+  case _constant_list_1_: _statement1_;  
+  case _constant_list_2_: _statement2_;  
   default: _statement3_;  
 }
 
 _expression_ is a [[script|Scripting]] expression yielding a number or a character value.  
-_constant_ is a number or a character enclosed in single quotes. Types of _expression_ and _constant_ must match.  
+_constant_list_ defines a set of values (numbers or characters enclosed in single quotes). Set is written as comma-separated list of constants and ranges in form value1..value2. Types of _expression_ and constants in list must match.  
 
 There is no fallthrough or "break" statements. "default" case is optional.
 
@@ -156,6 +156,14 @@ switch (header.msg_type) {
     ansi message_name[header.msg_size-3];
   };
   default: uint8 unknown[header.msg_size];
+}
+```
+```c++
+byte rec_type;
+switch (rec_type) {
+  case 0: char a;
+  case 1, 3, 5..10: word b;
+  case 2, 4: int c;
 }
 ```
 
@@ -222,15 +230,22 @@ int a;  // this field is little endian
 int b, c;  // these fields are big endian
 ```
 
-**#valid _constant_**  
-**#valid _min_.._max_**  
+**#format _notation_**  
+Defines display format for a field(s) in previous statement. Currently, following formats are supported: `bin` `dec` `hex`.
 
-Defines acceptable value or a range of values for a field(s) in previous statement. Fields whose values do not fall into the valid range are highlighted in the resulting structure tree.
+Examples:
+```c++
+dword offset, size; #format hex
+```
+
+**#valid _constant_list_**  
+Defines acceptable value or a set of values for a field(s) in previous statement. Fields whose values do not fall into the valid set are highlighted in the resulting structure.  
+_constant_list_ is written as comma-separated list of constants and ranges in form value1..value2.  
 
 Examples:
 ```c++
 uint16 magic; #valid 0x4D42  // "BM"
-byte version; #valid 1..3
+byte version; #valid 1, 3..5
 int width, height; #valid 0..1023  // Applies to both fields
 ```
 Currently, `#valid` for a character array like "BM" is not supported. Only for numbers and for single characters.
