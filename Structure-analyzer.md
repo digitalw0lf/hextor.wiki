@@ -4,7 +4,7 @@ It allows to parse data in file using C-like structure description.
 
 ![](images/DataStruct.png)
 
-You can apply structure description to entire file or only selected block. Hextor will parse specified data and show structure tree. You can then click tree node to show it's position in file or double-click it to change field value.
+You can apply structure description to entire file or only selected block. Hextor will parse specified data and show structure tree. You can then click tree node to show it's position in file or double-click it to change field value. Structure tree view is automatically updated when you change data in editor.
 
 Structure that is shown at "Struct" tool tab is also available to scripts under the name "ds".
 
@@ -13,8 +13,6 @@ For example, if you have parsed some BMP file into structure, you can access and
 ```javascript
 ds.bmiHeader.biXPelsPerMeter = ds.bmiHeader.biXPelsPerMeter * 2;
 ```
-
-Currently, it's not possible to change array size or add/remove fields using `ds` in scripts.
 
 ## Structure description syntax
 
@@ -59,7 +57,11 @@ Where:
 _data_type_ can be either one of [[basic types|Data-types]] or a structure  
 _count_ is a [[script|Scripting]] expression that will be evaluated when Hextor begins to interpret this field in file.
 
-In _count_ expression, you can use already parsed fields. Two additional virtual fields are defined for arrays: _length_ is equal to length of array, and _index_ is equal to 0-based index of currently parsed item of this array (see examples below).
+In _count_ expression, you can use already parsed fields.
+
+Two additional virtual fields are defined for arrays:  
+_index_ is equal to 0-based index of currently parsed item of this array. It can be used during structure parsing, see examples below.  
+_length_ is equal to length of array. In scripts, you can also use _length_ to change the length of array if it has fixed-size elements (see below).
 
 Examples:
 ```c++
@@ -87,6 +89,24 @@ int blocks_count;
 Possible data for this structure:
 
 ![](images/DataStruct_Array.png)
+
+**Changing array size**
+
+After a structure with array is parsed, you can use scripts to modify data by changing array length. Assigning array's _length_ field adds or removes elements at the end of array.  
+For example, if your data structure is:
+
+```c++
+int len;
+byte data[len];
+```
+
+You can add more elements by running script:
+
+```javascript
+ds.data.length = ds.len + 1;  // Insert element
+ds.data[ds.len] = 123;        // New elements are filled with zero by default
+ds.len = ds.data.length;      // Array size indicator in original data should be modified explicitly
+```
 
 ### "if" construction
 
