@@ -92,7 +92,7 @@ Possible data for this structure:
 
 **Changing array size**
 
-After a structure with array is parsed, you can use scripts to modify data by changing array length. Assigning array's _length_ field adds or removes elements at the end of array.  
+After a structure with array is parsed, you can use scripts to modify data and change array length. Assigning array's _length_ field adds or removes elements at the end of array.  
 For example, if your data structure is:
 
 ```c++
