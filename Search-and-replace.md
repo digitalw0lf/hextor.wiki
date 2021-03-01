@@ -46,7 +46,7 @@ Examples:
 `{u8:0..0x1F:1..100}` finds up to 100 unprintable characters  
 `\x0a{u8:!10,13:100..10000}` finds text lines between 100 and 10000 chars long  
 `{float:1.333}` finds 4-byte float with a value 1.333, using non-strict comparison  
-`{unicode:'Ё','А'..'Я'}` finds Russian letters
+`{unicode:'Ё','А'..'Я'}` finds Russian letters  
 `{u16:0xBAAD}{u8::0..10?}{u16:0xF00D}` finds value `0xBAAD` near to value `0xF00D`  
 
 Greediness:
