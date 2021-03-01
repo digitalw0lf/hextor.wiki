@@ -108,6 +108,13 @@ ds.data[ds.len] = 123;        // New elements are filled with zero by default
 ds.len = ds.data.length;      // Array size indicator in original data should be modified explicitly
 ```
 
+**Lazy array loading**
+
+If elements of array are of fixed size (for example, one of basic types or a structures which do not contain variable-sized arrays), actual data of array is not read from file during structure parsing, but is read only when array elements are actually used (viewed in GUI or accessed from scripts).  
+This allows to quickly parse even large files (hundreds of megabytes) if they contain large sections with simple internal structure (e.g. byte arrays).
+Currently, Hextor still allocates array of pointers during structure parsing, so it requires 8 bytes of memory for every element (usually byte) of parsed file. This will be improved in future versions.
+
+
 ### "if" construction
 
 if (_condition_) _statement_;
@@ -136,6 +143,7 @@ if (version >= 2)
   }
   else {  // all other records
     char data[record_size];
+
   }
 }
 ```
