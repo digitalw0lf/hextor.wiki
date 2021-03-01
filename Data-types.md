@@ -20,9 +20,10 @@ Currently, following data types are supported.
 |float single|4|
 |double|8|
 |ansi|1|1-byte chars in default Ansi codepage
-|unicode|2|2-byte Unicode (UCS-2) chars
+|unicode ucs2|2|2-byte Unicode (UCS-2) chars
+|utf8|1+|Variable-sized UTF-8 chars
 
-bin, ansi and unicode types, when used in "Value" tool page, can process more then one element.
+bin, ansi, unicode and utf8 types, when used in "Value" tool page, can process more then one element.
 
 All ordinal data types have name aliases with "_t" suffix, like "int8_t".  
 When used in structure descriptions, type names are not case sensitive. Note that [[scripting engine|Scripting]] has it's own types and spelling rules.
