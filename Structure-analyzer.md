@@ -112,7 +112,7 @@ ds.len = ds.data.length;      // Array size indicator in original data should be
 
 If elements of array are of fixed size (for example, one of basic types or a structures which do not contain variable-sized arrays), actual data of array is not read from file during structure parsing, but is read only when array elements are actually used (viewed in GUI or accessed from scripts).  
 This allows to quickly parse even large files (hundreds of megabytes) if they contain large sections with simple internal structure (e.g. byte arrays).
-Currently, Hextor still allocates array of pointers during structure parsing, so it requires 8 bytes of memory for every element (usually byte) of parsed file. This will be improved in future versions.
+Currently, Hextor allocates an array of pointers for actual array elements when you first access array items above first 1024 indices; this requires 8 bytes of memory for every element. This may be improved in future versions.
 
 
 ### "if" construction
@@ -193,6 +193,31 @@ switch (rec_type) {
   case 1, 3, 5..10: word b;
   case 2, 4: int c;
 }
+```
+
+### "break"
+
+_break_ command, when used inside an array of structures, interrupts array parsing. For example, following code parses a list of strings until a zero-length string is found.
+
+```c++
+{
+  byte len;
+  if (len == 0) break;
+  ansi str[len];
+} items[];
+```
+
+### "continue"
+
+_continue_ command, when used inside an array of structures, skips the rest of current structure and begins parsing next array element.
+
+```c++
+{
+  byte len;
+  if (len == 0) continue;
+  ansi str[len];
+  int32 type;
+} items[];
 ```
 
 ### Directives
