@@ -12,7 +12,7 @@ When using "Replace all" with "Find in selected directories", changes are writte
 
 Executing "Replace" always shows replaced items in "Search result" tab so you can review changes made.
 
-Note: "Ignore case" chackbox drastically slows down search. This may (or may not) be addressed in future versions.
+Note: "Ignore case" checkbox drastically slows down search. This may (or may not) be addressed in future versions.
 
 ## Extended search syntax
 
@@ -25,7 +25,8 @@ When "Extended syntax" option is checked, you can use wildcards and special expr
 ### Escape sequences
 
 `\xAA` includes Hex byte in search text, for example: `last words\x0d\x0a`.  
-To search for special characters `{`, `?`, `\`, escape it with `\`
+`\t` = tab (9), `\r` = carriage return (13), `\n` = line feed (10).  
+To search for special characters `{`, `?`, `\`, `(`, `)` escape it with `\`
 
 ### Values
 
@@ -56,3 +57,18 @@ By default, searching for `{type:value:min_count..max_count}` is greedy. Adding 
 `\x00{u8::1..10}\x00` matches entire buffer `00 01 00 02 03 00`,  
 `\x00{u8::1..10?}\x00` matches only `00 01 00`  
   
+## Replacement: subexpression substitution
+
+With enabled extended syntax, you can use subexpression references in replacement pattern. Subexpression can be indexed or named.
+
+### Indexed subexpressions
+
+Search pattern part, enclosed in round brackets, becomes indexed subexpression. Example:  
+
+Find `11 (?? ??) 22 ({u8::1..10}) 33`, replace with `AA $1 BB $2 CC`
+
+### Named subexpressions
+
+When you search for a value by range using a syntax {type:range:count}, you can specify a name after a type. Such named values can be used in replacement pattern either as-is or with an expression. Example:  
+
+Find `55 {u8 x:0..100} 66`, replace with `55 ${x+1} 66`: will increase a byte between 55 and 66
