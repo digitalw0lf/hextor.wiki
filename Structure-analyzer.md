@@ -254,6 +254,12 @@ Example:
 } sections[image_file_header.NumberOfSections];
 ```
 
+_cur_addr_ built-in variable contains current absolute address in file and can be used to seek forward or backward, for example:  
+
+```c++
+#addr cur_addr-1
+```
+
 **#align _value_**  
 Aligns all basic fields in a structure to not cross specified boundary, similar to "#pragma pack(value)".  
 _value_ should be a numeric constant.  
