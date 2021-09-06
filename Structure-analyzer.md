@@ -220,6 +220,21 @@ _continue_ command, when used inside an array of structures, skips the rest of c
 } items[];
 ```
 
+### Helper variables
+
+var _identifier_ = _expression_;
+
+Creates a temporary local variable that can be used in expressions, but does not itself exists in the file.
+
+Example:
+
+```c++
+byte version;
+var items_count = (version >= 2) ? 5 : 3;
+byte ivalues[items_count];
+float fvalues[items_count];
+```
+
 ### Directives
 
 Directives start with "#" and end at line break. They affect either previous or next statements (depends on directive).
