@@ -26,7 +26,8 @@ When "Extended syntax" option is checked, you can use wildcards and special expr
 
 `\xAA` includes Hex byte in search text, for example: `last words\x0d\x0a`.  
 `\t` = tab (9), `\r` = carriage return (13), `\n` = line feed (10).  
-To search for special characters `{`, `?`, `\`, `(`, `)` escape it with `\`
+To search for special characters `{`, `?`, `\`, `(`, `)` escape it with `\`.  
+Escape sequences can be used in both "Find" and "Replace" patterns.
 
 ### Values
 
