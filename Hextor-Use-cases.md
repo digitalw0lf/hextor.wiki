@@ -1,5 +1,5 @@
 Some Hextor screenshots and use cases:
-| | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  | |
 | -- | -- |
 | <a href="./images/DataStruct.png"><img title="Structure viewer" src="./images/DataStruct.png" width=225 /></a> | Use structure viewer to analyze structured data and edit individual fields. [Structure definition syntax](Structure-analyzer) is similar to c/c++ and supports variable-length arrays, conditional evaluation, field alignment and more. |
 | <a href="./images/.png"><img title="File compare" src="./images/FileCompare.png" height=150 /></a> | Compare binary files side-by-side. Advanced compare algorithm detects block insertion/deletion. You can also specify address range for comparison, e.g. to compare file on disk with its image in memory. |
