@@ -38,6 +38,10 @@
 			<param name="Name" value="Structure analyzer">
 			<param name="Local" value="Structure-analyzer.html">
 			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Running in Wine">
+			<param name="Local" value="Running-in-Wine.html">
+			</OBJECT>
 	</UL>
 </UL>
 </BODY></HTML>

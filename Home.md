@@ -11,3 +11,5 @@ This document describes some non-obvious features of Hextor.
 [[Search and replace]]
 
 [[Structure analyzer]]
+
+[[Running in Wine]]
