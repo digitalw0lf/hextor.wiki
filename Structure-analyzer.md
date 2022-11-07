@@ -320,11 +320,11 @@ Display custom hint in a structure viewer for this field. _Expression_ is a JScr
 Examples:
 ```c++
 uint32 tm; #hint new Date((tm + 1262304000)*1000)
-        // Time since 2010-01-01. To get Unixtime, add 1262304000
+        // tm contains seconds since 2010-01-01. To get Unixtime, add 1262304000
 ```
 See also structures in VarLenInt built-in examples.
 
-**#itemhint _expression_**
+**#itemhint _expression_**  
 If used after an array definition, sets a hint for individual array items (instead of entire array object). See `#hint`.
 
 **#valid _constant_list_**  
