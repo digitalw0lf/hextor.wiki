@@ -57,13 +57,14 @@ _data_type_ _name_[_count_];
 
 Where:    
 _data_type_ can be either one of [[basic types|Data-types]] or a structure  
-_count_ is a [[script|Scripting]] expression that will be evaluated when Hextor begins to interpret this field in file.
+_count_ is a [[script|Scripting]] expression that will be evaluated when Hextor begins to interpret this field in file.  
 
 In _count_ expression, you can use already parsed fields.
 
-Two additional virtual fields are defined for arrays:  
+Three additional virtual fields are defined for arrays:  
 _index_ is equal to 0-based index of currently parsed item of this array. It can be used during structure parsing, see examples below.  
 _length_ is equal to length of array. In scripts, you can also use _length_ to change the length of array if it has fixed-size elements (see below).
+_size_ is total array size in bytes. For example, it can be used to abort array parsing when its size reaches known limit, defined by previous fields.  
 
 Examples:
 ```c++
@@ -77,6 +78,15 @@ int x[10], y[10];
 ```c++
 int cnt;
 byte x[cnt];
+```
+```c++
+DWORD section_size;  // Total size of all chunks
+{
+  ansi chunk_type[4];
+  DWORD chunk_size;
+  char data[chunk_size];
+  if (chunks.size >= section_size) break;  // End of section
+} chunks[];
 ```
 ```c++
 int blocks_count;
@@ -347,6 +357,19 @@ See also structures in VarLenInt built-in examples.
 
 **#itemhint _expression_**  
 If used after an array definition, sets a hint for individual array items (instead of entire array object). See `#hint`.
+
+**#size _expression_**  
+If used after an array with unspecified length, then actual element count is determined by given data size.
+
+Examples:
+```c++
+DWORD section_size;  // Total size of all chunks
+{
+  ansi chunk_type[4];
+  DWORD chunk_size;
+  char data[chunk_size];
+} chunks[];  #size section_size  // Chunks count is determined by section size
+```
 
 **#valid _constant_list_**  
 Defines acceptable value or a set of values for a field(s) in previous statement. Fields whose values do not fall into the valid set are highlighted in the resulting structure.  
