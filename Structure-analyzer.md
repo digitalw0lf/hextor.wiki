@@ -237,6 +237,27 @@ byte ivalues[items_count];
 float fvalues[items_count];
 ```
 
+### User type definition (typedef)
+
+typedef _type_definition_ _names_list_
+
+_type_definition_ is either:  
+* One of basic data types  
+* Structure enclosed in "{ }"  
+
+Examples:
+
+```c++
+typedef uint8_t triplet[3];
+typedef {
+  char len;
+  ansi chars[len];
+} string;
+// These types can be used later in structure
+triplet clr;
+string caption;
+```
+
 ### Directives
 
 Directives start with "#" and end at line break. They affect either previous or next statements (depends on directive).
