@@ -20,10 +20,12 @@ Structure description is similar to type definition in C/C++, with some addition
 
 Description consists of statements.  
 Each statement is either:
-* type name and a list of field names (Example: `int a, b;`)  
+* Type name and a list of field names (Example: `int a, b;`)  
     (type may be one of [[basic types|Data-types]] or a structure)
-* conditional construction like "if"/"switch"
-* directive
+* Conditional construction like "if"/"switch"
+* Directive
+* User type definition (typedef)
+* JScript statement (for example, assignment to helper variable). Everything that structure parser cannot recognize as a valid DataStruct statement, it tries to execute as JScript.
 
 Statements must be separated with semicolon, except for directives. Directive is always ended at line break.
 
@@ -311,6 +313,19 @@ Examples:
 ```c++
 dword offset, size; #format hex
 ```
+
+**#hint _expression_**  
+Display custom hint in a structure viewer for this field. _Expression_ is a JScript expression that can refer to other fields and helper variables. This can be used for user-defined interpretation of data.
+
+Examples:
+```c++
+uint32 tm; #hint new Date((tm + 1262304000)*1000)
+        // Time since 2010-01-01. To get Unixtime, add 1262304000
+```
+See also structures in VarLenInt built-in examples.
+
+**#itemhint _expression_**
+If used after an array definition, sets a hint for individual array items (instead of entire array object). See `#hint`.
 
 **#valid _constant_list_**  
 Defines acceptable value or a set of values for a field(s) in previous statement. Fields whose values do not fall into the valid set are highlighted in the resulting structure.  
