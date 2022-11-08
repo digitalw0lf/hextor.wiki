@@ -63,7 +63,7 @@ In _count_ expression, you can use already parsed fields.
 
 Three additional virtual fields are defined for arrays:  
 _index_ is equal to 0-based index of currently parsed item of this array. It can be used during structure parsing, see examples below.  
-_length_ is equal to length of array. In scripts, you can also use _length_ to change the length of array if it has fixed-size elements (see below).
+_length_ is equal to length of array. In scripts, you can also use _length_ to change the length of array if it has fixed-size elements (see below).  
 _size_ is total array size in bytes. For example, it can be used to abort array parsing when its size reaches known limit, defined by previous fields.  
 
 Examples:
