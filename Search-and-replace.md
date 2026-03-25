@@ -20,7 +20,7 @@ When "Extended syntax" option is checked, you can use wildcards and special expr
 
 ### Wildcards
 
-`?` matches any byte, for example: `hext?r`. If "Hex" option is selected, you should use two `?` for byte, for example: `01??03`
+In "Text" mode, `?` matches any byte, for example: `hext?r`. In "Hex" mode, you can replace one or both half-bytes with `?`, for example: `01 ?? 03 ?4`  
 
 ### Escape sequences
 
@@ -38,7 +38,7 @@ You can search for integer/float/character values using this syntax:
 {type:range:count}
 ```
 
-`type` can be one of supported [[data types|Data-types]].  
+`type` can be one of supported [[data types|Data-types]] .  
 `range` can be: single value, range of values `min..max`, list of ranges `v1..v2,v3..v4,...` . If range is prepended with `!`, this pattern matches any value NOT in range(s). Empty range matches any value.  
 `count` can be exact value or a range `min_count..max_count`. Add "?" to make it non-greedy.  
 

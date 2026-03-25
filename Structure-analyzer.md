@@ -52,6 +52,20 @@ Examples:
 ```
 Hextor allows nameless structures. Usually they are used with conditional constructions like "if"/"switch" (see below).
 
+### Unions
+union {  
+  _statements_  
+} _names_list_;  
+
+Examples:  
+```c++
+union {
+  {u8 R, G, B, A;};
+  {u32 value;};
+} color;
+```
+All statements in a union are mapped to the same data block. Don't forget to correctly group individual fields into statements.  
+
 ### Arrays
 _data_type_ _name_[_count_];
 

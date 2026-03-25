@@ -8,6 +8,6 @@
 @echo -------- Converting internal links --------
 @for %%I in (*.html) do GFMlinks2HTML.exe %%I
 @echo -------- Compiling CHM --------
-@"d:\Program Files (x86)\HTML Help Workshop\hhc.exe" Hextor.hhp
+@"c:\Program Files (x86)\HTML Help Workshop\hhc.exe" Hextor.hhp
 @cd ..
 @pause
